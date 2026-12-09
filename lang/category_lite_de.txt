@@ -13,9 +13,9 @@ Nein
 Nur MS™
 Nur interner Speicher
 Alle Medien
-Sort categories
-Allows sorting categories using CAT_XX or XXhomebrew.
-No
-Yes
-Unsortierte
+Kategorien sortieren
+Ermöglicht das Sortieren von Kategorien mithilfe von CAT_XX oder XXhomebrew.
+Nein
+Ja
+Unsortiert
 Nach Kategorie
