@@ -40,7 +40,7 @@ enum uncat {
 #define UNCATEGORIZED(p,u) ()!(p) && ((u) & ONLY_MS)) || (p) && ((u) & ONLY_IE))
 
 extern CategoryConfig config;
-extern char filebuf[32];
+extern char filebuf[128];
 
 int load_config();
 int save_config();

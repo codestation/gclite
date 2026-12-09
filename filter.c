@@ -87,7 +87,7 @@ int load_filter()
     }
 
     kprintf("loading filter\n");
-    sce_paf_private_strcpy(filebuf, "xx0:/seplugins/gclite_filter.txt");
+    build_data_path(filebuf, sizeof(filebuf), "gclite_filter.txt");
     SET_DEVICENAME(filebuf, model == 4 ? INTERNAL_STORAGE : MEMORY_STICK);
     if((fd = sceIoOpen(filebuf, PSP_O_RDONLY, 0777)) >= 0) {
         filter_size = sceIoLseek(fd, 0, PSP_SEEK_END);

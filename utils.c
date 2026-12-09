@@ -222,3 +222,45 @@ int GetLine(char *buf, int size, char *str)
     return i;
 }
 
+/*
+ * Folder the plugin was loaded from, without the device name and without a
+ * trailing slash: "/seplugins" for "ms0:/seplugins/category_lite.prx".
+ * The data files (translations, config, filter) are looked up there. The
+ * default is the old fixed folder, used when the loader gives no path.
+ */
+static char plugin_dir[96] = "/seplugins";
+
+void set_plugin_dir(SceSize args, const void *argp)
+{
+    const char *path = argp;
+    int len = 0, colon = -1, slash = -1;
+
+    if (path == NULL || args == 0)
+        return;
+
+    // the path must be NUL-terminated within the size the loader reports
+    while (len < (int)args && path[len] != '\0') {
+        if (path[len] == ':' && colon < 0)
+            colon = len;
+        if (path[len] == '/')
+            slash = len;
+        len++;
+    }
+    if (len == (int)args || colon < 0 || slash < colon)
+        return;
+
+    // keep what is between "device:" and the last '/'
+    int dir_len = slash - (colon + 1);
+    if (dir_len < 0 || dir_len >= (int)sizeof(plugin_dir))
+        return;
+
+    for (int i = 0; i < dir_len; i++)
+        plugin_dir[i] = path[colon + 1 + i];
+    plugin_dir[dir_len] = '\0';
+}
+
+// "xx0:<plugin folder>/<name>"; the caller sets the device name afterwards.
+void build_data_path(char *dst, int size, const char *name)
+{
+    sce_paf_private_snprintf(dst, size, "xx0:%s/%s", plugin_dir, name);
+}

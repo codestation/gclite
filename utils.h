@@ -29,5 +29,7 @@ int get_registry_value(const char *dir, const char *name);
 u64 get_mtime(const char *dir, int location);
 void trim(char *str);
 int GetLine(char *buf, int size, char *str);
+void set_plugin_dir(SceSize args, const void *argp);
+void build_data_path(char *dst, int size, const char *name);
 
 #endif /* UTILS_H_ */
