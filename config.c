@@ -18,7 +18,9 @@
  */
 
 #include <pspiofilemgr.h>
+#include <stddef.h>
 #include "config.h"
+#include "utils.h"
 #include "psppaf.h"
 #include "logger.h"
 
@@ -27,7 +29,7 @@ static CategoryConfig prev_conf = {-1, -1, -1, -1, -1};
 
 extern int model;
 
-char filebuf[32];
+char filebuf[128];
 
 int load_config()
 {
@@ -35,7 +37,7 @@ int load_config()
     SceUID fd;
     if(sce_paf_private_memcmp(&config, &prev_conf, sizeof(CategoryConfig)) != 0) {
         kprintf("loading config\n");
-        sce_paf_private_strcpy(filebuf, "xx0:/seplugins/gclite.bin");
+        build_data_path(filebuf, sizeof(filebuf), "gclite.bin");
         SET_DEVICENAME(filebuf, model == 4 ? INTERNAL_STORAGE : MEMORY_STICK);
         if((fd = sceIoOpen(filebuf, PSP_O_RDONLY, 0777)) < 0) {
             kprintf("couldn't open gclite.bin for reading, using defaults\n");
@@ -65,7 +67,7 @@ int save_config()
             reset = 0;
         }
         kprintf("saving config\n");
-        sce_paf_private_strcpy(filebuf, "xx0:/seplugins/gclite.bin");
+        build_data_path(filebuf, sizeof(filebuf), "gclite.bin");
         SET_DEVICENAME(filebuf, model == 4 ? INTERNAL_STORAGE : MEMORY_STICK);
         if((fd = sceIoOpen(filebuf, PSP_O_WRONLY | PSP_O_TRUNC | PSP_O_CREAT, 0777)) < 0) {
             kprintf("couldn't open gclite.bin for writting\n");

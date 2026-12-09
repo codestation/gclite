@@ -22,6 +22,7 @@
 #include <pspkernel.h>
 #include <string.h>
 #include "categories_lite.h"
+#include "utils.h"
 #include "psppaf.h"
 #include "gcpatches.h"
 #include "pspdefs.h"
@@ -106,8 +107,10 @@ int OnModuleStart(SceModule2 *mod)
     return previous ? previous(mod) : 0;
 }
 
-int module_start(SceSize args UNUSED, void *argp UNUSED)
+int module_start(SceSize args, void *argp)
 {
+    // the loader passes the plugin's own path: data files live next to it
+    set_plugin_dir(args, argp);
     const char *src = "xx0:/category_lite.log";
     char *dest = filebuf;
 

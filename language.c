@@ -80,8 +80,9 @@ void LoadLanguage(int id, int location)
     } d;
 
     if (id >= 0 && id < (int)(sizeof(lang) / sizeof(char *))) {
-        char path[128];
-        sce_paf_private_snprintf(path, 128, "xx0:/seplugins/category_lite_%s.txt", lang[id]);
+        char path[128], name[32];
+        sce_paf_private_snprintf(name, sizeof(name), "category_lite_%s.txt", lang[id]);
+        build_data_path(path, sizeof(path), name);
         SET_DEVICENAME(path, location);
         SceUID fd = sceIoOpen(path, PSP_O_RDONLY, 0);
 
